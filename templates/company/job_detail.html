@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}{{ job.title }} - Applications{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-8">
+            <h2>{{ job.title }}</h2>
+            <p class="text-muted">
+                <i class="fas fa-map-marker-alt"></i> {{ job.location }} | 
+                <i class="fas fa-briefcase"></i> {{ job.type }} |
+                <i class="fas fa-eye"></i> {{ job.view_count }} views
+            </p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ url_for('company_dashboard') }}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mt-4" style="border-radius: 12px;">
+        <div class="card-body p-4">
+            <h4 class="mb-4">Applications ({{ applications|length }})</h4>
+            
+            {% if job.admin_managed %}
+                <div class="alert alert-info mb-4">
+                    <i class="fas fa-info-circle"></i> This position is managed by the StudentSmart admin team. Shortlisted candidates will be sent to you directly.
+                </div>
+            {% endif %}
+            
+            {% if applications %}
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Email</th>
+                                <th>College</th>
+                                <th>Applied On</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for app in applications %}
+                            <tr>
+                                <td><strong>{{ app.applicant.name }}</strong></td>
+                                <td>{{ app.applicant.email }}</td>
+                                <td>{{ app.applicant.profile.college if app.applicant.profile else 'N/A' }}</td>
+                                <td>{{ app.applied_at.strftime('%b %d, %Y') }}</td>
+                                <td>
+                                    {% if app.status == 'pending' %}
+                                        <span class="badge badge-warning">Pending</span>
+                                    {% elif app.status == 'reviewed' %}
+                                        <span class="badge badge-info">Reviewed</span>
+                                    {% elif app.status == 'shortlisted' %}
+                                        <span class="badge badge-success">Shortlisted</span>
+                                    {% else %}
+                                        <span class="badge badge-secondary">{{ app.status }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('student_profile', slug=app.applicant.slug) }}" class="btn btn-sm btn-outline-primary" target="_blank">
+                                        View Profile
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">No applications received yet.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

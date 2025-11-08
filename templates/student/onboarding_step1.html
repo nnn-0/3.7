@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+
+{% block title %}Onboarding - Personal Info{% endblock %}
+
+{% block content %}
+<style>
+    .preview-panel {
+        position: sticky;
+        top: 20px;
+        background: #f9fafb;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 30px;
+        color: #1f2937;
+        min-height: 500px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .preview-photo {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: #e5e7eb;
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+        font-weight: 700;
+        color: #667eea;
+        border: 3px solid #667eea;
+    }
+    .preview-name {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        text-align: center;
+        color: #111827;
+    }
+    .preview-college {
+        text-align: center;
+        color: #6b7280;
+        margin-bottom: 5px;
+    }
+    .preview-location {
+        text-align: center;
+        color: #6b7280;
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+    .preview-bio {
+        background: white;
+        border: 1px solid #e5e7eb;
+        padding: 15px;
+        border-radius: 8px;
+        font-size: 14px;
+        line-height: 1.6;
+        margin-top: 20px;
+        min-height: 80px;
+        color: #374151;
+    }
+    .preview-links {
+        margin-top: 20px;
+        text-align: center;
+    }
+    .preview-link-btn {
+        display: inline-block;
+        background: #667eea;
+        padding: 8px 15px;
+        border-radius: 6px;
+        margin: 5px;
+        font-size: 13px;
+        color: white;
+        text-decoration: none;
+        border: 1px solid #5568d3;
+    }
+</style>
+
+<div class="container my-5">
+    <div class="onboarding-steps mb-5">
+        <div class="onboarding-step active">
+            <div class="onboarding-step-circle">1</div>
+            <small>Personal Info</small>
+        </div>
+        <div class="onboarding-step">
+            <div class="onboarding-step-circle">2</div>
+            <small>Education</small>
+        </div>
+        <div class="onboarding-step">
+            <div class="onboarding-step-circle">3</div>
+            <small>Experience</small>
+        </div>
+        <div class="onboarding-step">
+            <div class="onboarding-step-circle">4</div>
+            <small>Skills</small>
+        </div>
+        <div class="onboarding-step">
+            <div class="onboarding-step-circle">5</div>
+            <small>Complete</small>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-7">
+            <div class="card shadow border-0" style="border-radius: 12px;">
+                <div class="card-body p-5">
+                    <h3 class="mb-4">Tell us about yourself</h3>
+                    <form method="POST" id="step1Form">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label">Phone Number*</label>
+                                <input type="tel" class="form-control" id="phone" name="phone" value="{{ step1_data.get('phone', '') }}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="college" class="form-label">College/University*</label>
+                                <input type="text" class="form-control preview-field" id="college" name="college" value="{{ step1_data.get('college', '') }}" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="state" class="form-label">State*</label>
+                                <select class="form-select preview-field" id="state" name="state" required>
+                                    <option value="">Select your state</option>
+                                    {% for state in ["Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal", "Andaman and Nicobar Islands", "Chandigarh", "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Jammu and Kashmir", "Ladakh", "Lakshadweep", "Puducherry"] %}
+                                        <option value="{{ state }}" {% if step1_data.get('state') == state %}selected{% endif %}>{{ state }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="city" class="form-label">City*</label>
+                                <input type="text" class="form-control preview-field" id="city" name="city" value="{{ step1_data.get('city', '') }}" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="bio" class="form-label">Professional Bio*</label>
+                            <textarea class="form-control preview-field" id="bio" name="bio" rows="4" required placeholder="Tell us about your background, interests, and goals...">{{ step1_data.get('bio', '') }}</textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="linkedin_url" class="form-label">LinkedIn URL</label>
+                            <input type="url" class="form-control preview-field" id="linkedin_url" name="linkedin_url" value="{{ step1_data.get('linkedin_url', '') }}" placeholder="https://linkedin.com/in/yourprofile">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="github_url" class="form-label">GitHub URL</label>
+                            <input type="url" class="form-control preview-field" id="github_url" name="github_url" value="{{ step1_data.get('github_url', '') }}" placeholder="https://github.com/yourusername">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="portfolio_url" class="form-label">Portfolio URL</label>
+                            <input type="url" class="form-control preview-field" id="portfolio_url" name="portfolio_url" value="{{ step1_data.get('portfolio_url', '') }}" placeholder="https://yourportfolio.com">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="availability" class="form-label">Availability*</label>
+                            <select class="form-select" id="availability" name="availability" required>
+                                <option value="">Select availability</option>
+                                {% for avail in ["Immediate", "Within 1 month", "Within 2 months", "Within 3 months", "Not available"] %}
+                                    <option value="{{ avail }}" {% if step1_data.get('availability') == avail %}selected{% endif %}>{{ avail }}{% if avail == 'Not available' %} currently{% endif %}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between">
+                            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">
+                                Next: Education <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-5">
+            <div class="preview-panel">
+                <h5 class="text-center mb-4" style="opacity: 0.9;">Live Preview</h5>
+                <div class="preview-photo" id="previewPhoto">{{ current_user.name[:1].upper() }}</div>
+                <div class="preview-name" id="previewName">{{ current_user.name }}</div>
+                <div class="preview-college" id="previewCollege">
+                    <i class="fas fa-university"></i> <span id="collegeText">Your University</span>
+                </div>
+                <div class="preview-location" id="previewLocation">
+                    <i class="fas fa-map-marker-alt"></i> <span id="locationText">City, State</span>
+                </div>
+                
+                <div class="preview-bio" id="previewBio">Your professional bio will appear here...</div>
+                
+                <div class="preview-links" id="previewLinks"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    updatePreview();
+    
+    document.querySelectorAll('.preview-field').forEach(field => {
+        field.addEventListener('input', updatePreview);
+    });
+    
+    function updatePreview() {
+        const college = document.getElementById('college').value;
+        const city = document.getElementById('city').value;
+        const state = document.getElementById('state').value;
+        const bio = document.getElementById('bio').value;
+        const linkedin = document.getElementById('linkedin_url').value;
+        const github = document.getElementById('github_url').value;
+        const portfolio = document.getElementById('portfolio_url').value;
+        
+        document.getElementById('collegeText').textContent = college || 'Your University';
+        
+        if (city && state) {
+            document.getElementById('locationText').textContent = city + ', ' + state;
+        } else if (city) {
+            document.getElementById('locationText').textContent = city;
+        } else if (state) {
+            document.getElementById('locationText').textContent = state;
+        } else {
+            document.getElementById('locationText').textContent = 'City, State';
+        }
+        
+        document.getElementById('previewBio').textContent = bio || 'Your professional bio will appear here...';
+        
+        let linksHTML = '';
+        if (linkedin) {
+            linksHTML += '<span class="preview-link-btn"><i class="fab fa-linkedin"></i> LinkedIn</span>';
+        }
+        if (github) {
+            linksHTML += '<span class="preview-link-btn"><i class="fab fa-github"></i> GitHub</span>';
+        }
+        if (portfolio) {
+            linksHTML += '<span class="preview-link-btn"><i class="fas fa-globe"></i> Portfolio</span>';
+        }
+        document.getElementById('previewLinks').innerHTML = linksHTML;
+    }
+});
+</script>
+{% endblock %}

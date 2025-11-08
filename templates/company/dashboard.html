@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Company Dashboard - StudentSmart{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-8">
+            <h2>Welcome, {{ current_user.company_name }}!</h2>
+            <p class="text-muted">Manage your job postings and track applications</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ url_for('company_profile') }}" class="btn btn-outline-primary">
+                <i class="fas fa-edit"></i> Edit Profile
+            </a>
+            <a href="{{ url_for('company_post_job') }}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Post New Job
+            </a>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-3">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Jobs</h6>
+                    <h3 class="mt-3 mb-0">{{ total_jobs }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h6 class="text-muted">Active Jobs</h6>
+                    <h3 class="mt-3 mb-0">{{ active_jobs }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Applications</h6>
+                    <h3 class="mt-3 mb-0">{{ total_applications }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Views</h6>
+                    <h3 class="mt-3 mb-0">{{ total_views }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0" style="border-radius: 12px;">
+        <div class="card-body p-4">
+            <h4 class="mb-4">Your Job Postings</h4>
+            
+            {% if company_jobs %}
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Position</th>
+                                <th>Type</th>
+                                <th>Posted On</th>
+                                <th>Views</th>
+                                <th>Applications</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for job in company_jobs %}
+                            <tr>
+                                <td><strong>{{ job.title }}</strong></td>
+                                <td>{{ job.type or 'N/A' }}</td>
+                                <td>{{ job.created_at.strftime('%b %d, %Y') }}</td>
+                                <td>{{ job.view_count }}</td>
+                                <td>{{ job.applications|length }}</td>
+                                <td>
+                                    {% if job.is_active %}
+                                        <span class="badge badge-success">Active</span>
+                                    {% else %}
+                                        <span class="badge badge-secondary">Inactive</span>
+                                    {% endif %}
+                                    {% if job.admin_managed %}
+                                        <span class="badge badge-info">Admin Managed</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('company_job_detail', job_id=job.id) }}" class="btn btn-sm btn-outline-primary">View</a>
+                                    <form method="POST" action="{{ url_for('company_toggle_job', job_id=job.id) }}" style="display: inline;">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary">
+                                            {% if job.is_active %}Deactivate{% else %}Activate{% endif %}
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-briefcase fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">You haven't posted any jobs yet.</p>
+                    <a href="{{ url_for('company_post_job') }}" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Post Your First Job
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

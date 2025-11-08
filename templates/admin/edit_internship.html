@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Internship - StudentSmart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="row g-0">
+        <div class="col-md-2 admin-sidebar">
+            <div class="p-4">
+                <h4 class="text-white"><i class="fas fa-graduation-cap"></i> StudentSmart</h4>
+                <small class="text-white-50">Admin Panel</small>
+            </div>
+            <nav class="nav flex-column">
+                <a class="nav-link" href="{{ url_for('admin_dashboard') }}">
+                    <i class="fas fa-dashboard"></i> Dashboard
+                </a>
+                <a class="nav-link" href="{{ url_for('admin_students') }}">
+                    <i class="fas fa-users"></i> Students
+                </a>
+                <a class="nav-link active" href="{{ url_for('admin_internships') }}">
+                    <i class="fas fa-briefcase"></i> Internships
+                </a>
+                <a class="nav-link" href="{{ url_for('admin_applications') }}">
+                    <i class="fas fa-file-alt"></i> Applications
+                </a>
+                <a class="nav-link" href="{{ url_for('admin_users') }}">
+                    <i class="fas fa-user-shield"></i> Admin Users
+                </a>
+                <a class="nav-link" href="{{ url_for('audit_logs') }}">
+                    <i class="fas fa-history"></i> Audit Logs
+                </a>
+                <hr style="border-color: rgba(255,255,255,0.2);">
+                <a class="nav-link" href="{{ url_for('logout') }}">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </nav>
+        </div>
+        
+        <div class="col-md-10">
+            <div class="admin-header">
+                <a href="{{ url_for('admin_internships') }}" class="text-muted">
+                    <i class="fas fa-arrow-left"></i> Back to Internships
+                </a>
+                <h3 class="mt-2">Edit Internship</h3>
+            </div>
+            
+            <div class="p-4">
+                <div class="card shadow-sm border-0" style="border-radius: 12px;">
+                    <div class="card-body p-4">
+                        <form method="POST">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="title" class="form-label">Position Title*</label>
+                                    <input type="text" class="form-control" id="title" name="title" value="{{ internship.title }}" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="company" class="form-label">Company Name*</label>
+                                    <input type="text" class="form-control" id="company" name="company" value="{{ internship.company }}" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="description" class="form-label">Description*</label>
+                                <textarea class="form-control" id="description" name="description" rows="5" required>{{ internship.description }}</textarea>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="requirements" class="form-label">Requirements*</label>
+                                <textarea class="form-control" id="requirements" name="requirements" rows="4" required>{{ internship.requirements }}</textarea>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="location" class="form-label">Location</label>
+                                    <input type="text" class="form-control" id="location" name="location" value="{{ internship.location or '' }}">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="type" class="form-label">Type</label>
+                                    <select class="form-select" id="type" name="type">
+                                        <option value="">Select type</option>
+                                        <option value="Full-time" {% if internship.type == 'Full-time' %}selected{% endif %}>Full-time</option>
+                                        <option value="Part-time" {% if internship.type == 'Part-time' %}selected{% endif %}>Part-time</option>
+                                        <option value="Remote" {% if internship.type == 'Remote' %}selected{% endif %}>Remote</option>
+                                        <option value="Hybrid" {% if internship.type == 'Hybrid' %}selected{% endif %}>Hybrid</option>
+                                        <option value="On-site" {% if internship.type == 'On-site' %}selected{% endif %}>On-site</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="stipend" class="form-label">Stipend</label>
+                                    <input type="text" class="form-control" id="stipend" name="stipend" value="{{ internship.stipend or '' }}">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="duration" class="form-label">Duration</label>
+                                    <input type="text" class="form-control" id="duration" name="duration" value="{{ internship.duration or '' }}">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="deadline" class="form-label">Application Deadline</label>
+                                    <input type="text" class="form-control" id="deadline" name="deadline" value="{{ internship.deadline or '' }}">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="application_link" class="form-label">Application Link</label>
+                                <input type="url" class="form-control" id="application_link" name="application_link" value="{{ internship.application_link or '' }}" placeholder="e.g., https://company.com/careers/apply/internship-123">
+                                <small class="text-muted">When provided, the "Apply Now" button will redirect students to this external link</small>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between mt-4">
+                                <a href="{{ url_for('admin_internships') }}" class="btn btn-outline-secondary">Cancel</a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Save Changes
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

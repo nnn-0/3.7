@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internships Management - StudentSmart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="row g-0">
+        <div class="col-md-2 admin-sidebar">
+            <div class="p-4">
+                <h4 class="text-white"><i class="fas fa-graduation-cap"></i> StudentSmart</h4>
+                <small class="text-white-50">Admin Panel</small>
+            </div>
+            <nav class="nav flex-column">
+                <a class="nav-link" href="{{ url_for('admin_dashboard') }}">
+                    <i class="fas fa-dashboard"></i> Dashboard
+                </a>
+                <a class="nav-link" href="{{ url_for('admin_students') }}">
+                    <i class="fas fa-users"></i> Students
+                </a>
+                <a class="nav-link active" href="{{ url_for('admin_internships') }}">
+                    <i class="fas fa-briefcase"></i> Internships
+                </a>
+                <a class="nav-link" href="{{ url_for('admin_applications') }}">
+                    <i class="fas fa-file-alt"></i> Applications
+                </a>
+                <a class="nav-link" href="{{ url_for('admin_users') }}">
+                    <i class="fas fa-user-shield"></i> Admin Users
+                </a>
+                <a class="nav-link" href="{{ url_for('audit_logs') }}">
+                    <i class="fas fa-history"></i> Audit Logs
+                </a>
+                <hr style="border-color: rgba(255,255,255,0.2);">
+                <a class="nav-link" href="{{ url_for('index') }}">
+                    <i class="fas fa-home"></i> View Site
+                </a>
+                <a class="nav-link" href="{{ url_for('logout') }}">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </nav>
+        </div>
+        
+        <div class="col-md-10">
+            <div class="admin-header d-flex justify-content-between align-items-center">
+                <div>
+                    <h3>Internships Management</h3>
+                    <p class="text-muted mb-0">Create and manage internship postings</p>
+                </div>
+                <a href="{{ url_for('create_internship') }}" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Create New Internship
+                </a>
+            </div>
+            
+            <div class="p-4">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Company</th>
+                                <th>Location</th>
+                                <th>Stipend</th>
+                                <th>Status</th>
+                                <th>Applications</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for internship in internships %}
+                            <tr>
+                                <td><strong>{{ internship.title }}</strong></td>
+                                <td>{{ internship.company }}</td>
+                                <td>{{ internship.location or '-' }}</td>
+                                <td>{{ internship.stipend or '-' }}</td>
+                                <td>
+                                    {% if internship.is_active %}
+                                        <span class="badge badge-success">Active</span>
+                                    {% else %}
+                                        <span class="badge" style="background: #e0e0e0; color: #666;">Inactive</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ internship.applications|length }}</td>
+                                <td>
+                                    <a href="{{ url_for('edit_internship', id=internship.id) }}" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form method="POST" action="{{ url_for('toggle_internship', id=internship.id) }}" class="d-inline">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                                        <button type="submit" class="btn btn-sm {% if internship.is_active %}btn-outline-warning{% else %}btn-outline-success{% endif %}">
+                                            <i class="fas fa-{% if internship.is_active %}pause{% else %}play{% endif %}"></i>
+                                        </button>
+                                    </form>
+                                    <form method="POST" action="{{ url_for('delete_internship', id=internship.id) }}" class="d-inline" onsubmit="return confirm('Are you sure?')">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

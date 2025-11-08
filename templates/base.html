@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}StudentSmart - Hire Top Student Talent{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <style>
+        .user-dropdown-toggle {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            background: transparent;
+            border: 2px solid transparent;
+        }
+        .user-dropdown-toggle:hover {
+            background: rgba(102, 126, 234, 0.1);
+            border-color: rgba(102, 126, 234, 0.2);
+        }
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 10px;
+            border: 2px solid #667eea;
+            transition: all 0.3s ease;
+        }
+        .user-dropdown-toggle:hover .user-avatar {
+            transform: scale(1.1);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+        .user-avatar-placeholder {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            margin-right: 10px;
+            border: 2px solid #667eea;
+            transition: all 0.3s ease;
+        }
+        .user-dropdown-toggle:hover .user-avatar-placeholder {
+            transform: scale(1.1);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+        .user-name-text {
+            font-weight: 600;
+            color: #1f2937;
+            margin-right: 5px;
+        }
+        .dropdown-menu {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            margin-top: 10px !important;
+            animation: dropdownSlide 0.3s ease;
+        }
+        @keyframes dropdownSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .dropdown-item {
+            padding: 12px 20px;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        .dropdown-item:hover {
+            background: #f3f4f6;
+            padding-left: 25px;
+        }
+        .dropdown-item i {
+            width: 20px;
+            margin-right: 10px;
+            color: #667eea;
+        }
+        .dropdown-divider {
+            margin: 8px 0;
+        }
+        /* Modern Hamburger Menu */
+        .navbar-toggler {
+            border: none;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            position: relative;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .navbar-toggler:focus {
+            box-shadow: none;
+            outline: none;
+        }
+        
+        /* Custom Animated Hamburger */
+        .hamburger {
+            width: 28px;
+            height: 20px;
+            position: relative;
+            transform: rotate(0deg);
+            transition: 0.5s ease-in-out;
+            cursor: pointer;
+        }
+        .hamburger span {
+            display: block;
+            position: absolute;
+            height: 3px;
+            width: 100%;
+            background: #204ecf;
+            border-radius: 9px;
+            opacity: 1;
+            left: 0;
+            transform: rotate(0deg);
+            transition: 0.25s ease-in-out;
+        }
+        .hamburger span:nth-child(1) {
+            top: 0px;
+        }
+        .hamburger span:nth-child(2), .hamburger span:nth-child(3) {
+            top: 9px;
+        }
+        .hamburger span:nth-child(4) {
+            top: 18px;
+        }
+        
+        /* Hamburger Animation when Open */
+        .navbar-toggler[aria-expanded="true"] .hamburger span:nth-child(1) {
+            top: 9px;
+            width: 0%;
+            left: 50%;
+        }
+        .navbar-toggler[aria-expanded="true"] .hamburger span:nth-child(2) {
+            transform: rotate(45deg);
+        }
+        .navbar-toggler[aria-expanded="true"] .hamburger span:nth-child(3) {
+            transform: rotate(-45deg);
+        }
+        .navbar-toggler[aria-expanded="true"] .hamburger span:nth-child(4) {
+            top: 9px;
+            width: 0%;
+            left: 50%;
+        }
+        
+        /* Mobile Menu Overlay */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: #ffffff;
+                padding: 20px;
+                transform: translateX(100%);
+                transition: transform 0.3s ease-in-out;
+                overflow-y: auto;
+                z-index: 1000;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            .navbar-collapse.show,
+            .navbar-collapse.collapsing {
+                transform: translateX(0);
+            }
+            
+            .navbar-nav {
+                padding: 20px 0;
+            }
+            
+            .nav-item {
+                margin: 8px 0;
+                width: 100%;
+            }
+            
+            .nav-link {
+                padding: 15px 20px !important;
+                border-radius: 12px;
+                font-weight: 600;
+                transition: all 0.3s ease;
+                display: block;
+            }
+            
+            .nav-link:hover {
+                background: #f0f4ff;
+                transform: translateX(5px);
+            }
+            
+            .btn {
+                width: 100%;
+                padding: 14px 20px !important;
+                font-size: 16px;
+                margin: 8px 0 !important;
+                border-radius: 12px;
+            }
+            
+            .user-dropdown-toggle {
+                width: 100%;
+                justify-content: flex-start;
+                padding: 15px 20px !important;
+                border-radius: 12px;
+            }
+            
+            .dropdown-menu {
+                position: static !important;
+                transform: none !important;
+                box-shadow: none;
+                border: none;
+                background: #f8fafc;
+                margin-top: 10px !important;
+                width: 100%;
+            }
+            
+            .dropdown-item {
+                border-radius: 8px;
+                margin: 4px 0;
+            }
+        }
+        
+        /* Backdrop Overlay */
+        .navbar-backdrop {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .navbar-backdrop.show {
+            display: block;
+            opacity: 1;
+        }
+    </style>
+
+    <!-- Mobile Menu Backdrop -->
+    <div class="navbar-backdrop" id="navbarBackdrop"></div>
+    
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <i class="fas fa-graduation-cap"></i> StudentSmart
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    {% if current_user.is_authenticated %}
+                        {% if session.get('user_type') == 'company' %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ url_for('company_dashboard') }}">Dashboard</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ url_for('company_post_job') }}">Post Job</a>
+                            </li>
+                            <li class="nav-item dropdown ms-3">
+                                <a class="nav-link user-dropdown-toggle" href="#" id="companyDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    {% if current_user.logo %}
+                                        <img src="{{ url_for('static', filename=current_user.logo) }}" alt="{{ current_user.company_name }}" class="user-avatar">
+                                    {% else %}
+                                        <div class="user-avatar-placeholder">
+                                            {{ current_user.company_name[:1].upper() }}
+                                        </div>
+                                    {% endif %}
+                                    <span class="user-name-text">{{ current_user.company_name.split()[0] }}</span>
+                                    <i class="fas fa-chevron-down" style="font-size: 12px;"></i>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="companyDropdown">
+                                    <li><a class="dropdown-item" href="{{ url_for('company_dashboard') }}"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('company_profile') }}"><i class="fas fa-building"></i> Company Profile</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                                </ul>
+                            </li>
+                        {% elif current_user.role == 'student' %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ url_for('internships') }}">Explore Internships</a>
+                            </li>
+                            <li class="nav-item dropdown ms-3">
+                                <a class="nav-link user-dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    {% if current_user.profile and current_user.profile.profile_photo %}
+                                        <img src="{{ url_for('static', filename=current_user.profile.profile_photo) }}" alt="{{ current_user.name }}" class="user-avatar">
+                                    {% else %}
+                                        <div class="user-avatar-placeholder">
+                                            {{ current_user.name[:1].upper() }}
+                                        </div>
+                                    {% endif %}
+                                    <span class="user-name-text">{{ current_user.name.split()[0] }}</span>
+                                    <i class="fas fa-chevron-down" style="font-size: 12px;"></i>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                    <li><a class="dropdown-item" href="{{ url_for('student_dashboard') }}"><i class="fas fa-th-large"></i> My Dashboard</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('student_profile', slug=current_user.slug) }}"><i class="fas fa-user"></i> My Profile</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('edit_profile') }}"><i class="fas fa-edit"></i> Edit Profile</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                                </ul>
+                            </li>
+                        {% else %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ url_for('admin_students') }}">Students</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ url_for('admin_companies') }}">Companies</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ url_for('admin_internships') }}">Internships</a>
+                            </li>
+                            <li class="nav-item dropdown ms-3">
+                                <a class="nav-link user-dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <div class="user-avatar-placeholder">
+                                        {{ current_user.name[:1].upper() }}
+                                    </div>
+                                    <span class="user-name-text">{{ current_user.name.split()[0] }}</span>
+                                    <i class="fas fa-chevron-down" style="font-size: 12px;"></i>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminDropdown">
+                                    <li><a class="dropdown-item" href="{{ url_for('admin_dashboard') }}"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                                </ul>
+                            </li>
+                        {% endif %}
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('internships') }}">Explore Internships</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('company_login') }}">For Companies <i class="fas fa-arrow-right"></i></a>
+                        </li>
+                        <li class="nav-item ms-2">
+                            <a class="btn btn-primary btn-sm" href="{{ url_for('login') }}">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </a>
+                        </li>
+                        <li class="nav-item ms-2">
+                            <a class="btn btn-outline-primary btn-sm" href="{{ url_for('student_register') }}">
+                                <i class="fas fa-user-plus"></i> Register
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="container mt-3">
+                {% for message in messages %}
+                    <div class="alert alert-info alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="fas fa-graduation-cap"></i> StudentSmart</h5>
+                    <p class="mt-3" style="opacity: 0.8;">Connecting top student talent with amazing opportunities.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h6>Quick Links</h6>
+                    <ul class="list-unstyled mt-3">
+                        <li class="mb-2"><a href="{{ url_for('index') }}">Home</a></li>
+                        <li class="mb-2"><a href="{{ url_for('internships') }}">Internships</a></li>
+                        {% if current_user.is_authenticated and current_user.role in ['admin', 'super_admin'] %}
+                            <li class="mb-2"><a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h6>Connect With Us</h6>
+                    <div class="mt-3">
+                        <a href="#" class="me-3"><i class="fab fa-linkedin fa-lg"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.2);">
+            <div class="text-center" style="opacity: 0.7;">
+                <small>&copy; 2024 StudentSmart. All rights reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <script>
+        // Modern Mobile Menu Handler
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            const navbarCollapse = document.getElementById('navbarNav');
+            const backdrop = document.getElementById('navbarBackdrop');
+            
+            if (navbarToggler && navbarCollapse && backdrop) {
+                // Toggle backdrop when menu opens/closes
+                navbarCollapse.addEventListener('show.bs.collapse', function() {
+                    backdrop.classList.add('show');
+                    document.body.style.overflow = 'hidden'; // Prevent scrolling when menu is open
+                });
+                
+                navbarCollapse.addEventListener('hide.bs.collapse', function() {
+                    backdrop.classList.remove('show');
+                    document.body.style.overflow = ''; // Restore scrolling
+                });
+                
+                // Close menu when backdrop is clicked
+                backdrop.addEventListener('click', function() {
+                    const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+                        toggle: false
+                    });
+                    bsCollapse.hide();
+                });
+                
+                // Close menu when a nav link is clicked (except dropdowns)
+                const navLinks = navbarCollapse.querySelectorAll('.nav-link:not(.dropdown-toggle)');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth < 992) {
+                            const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+                                toggle: false
+                            });
+                            bsCollapse.hide();
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

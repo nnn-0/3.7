@@ -1,0 +1,282 @@
+{% extends "base.html" %}
+
+{% block title %}Onboarding - Education{% endblock %}
+
+{% block content %}
+<style>
+    .preview-panel {
+        position: sticky;
+        top: 20px;
+        background: #f9fafb;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 30px;
+        color: #1f2937;
+        max-height: 80vh;
+        overflow-y: auto;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .preview-section {
+        margin-bottom: 20px;
+    }
+    .preview-section-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e5e7eb;
+        color: #111827;
+    }
+    .preview-item {
+        background: white;
+        border: 1px solid #e5e7eb;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        font-size: 13px;
+        color: #374151;
+    }
+    .preview-item-title {
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: #111827;
+    }
+    .education-entry {
+        position: relative;
+    }
+    .delete-entry-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: #dc3545;
+        border: none;
+        color: white;
+        padding: 5px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 13px;
+    }
+    .delete-entry-btn:hover {
+        background: #c82333;
+    }
+</style>
+
+<div class="container my-5">
+    <div class="onboarding-steps mb-5">
+        <div class="onboarding-step completed">
+            <div class="onboarding-step-circle"><i class="fas fa-check"></i></div>
+            <small>Personal Info</small>
+        </div>
+        <div class="onboarding-step active">
+            <div class="onboarding-step-circle">2</div>
+            <small>Education</small>
+        </div>
+        <div class="onboarding-step">
+            <div class="onboarding-step-circle">3</div>
+            <small>Experience</small>
+        </div>
+        <div class="onboarding-step">
+            <div class="onboarding-step-circle">4</div>
+            <small>Skills</small>
+        </div>
+        <div class="onboarding-step">
+            <div class="onboarding-step-circle">5</div>
+            <small>Complete</small>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-7">
+            <div class="card shadow border-0" style="border-radius: 12px;">
+                <div class="card-body p-5">
+                    <h3 class="mb-1">Education History</h3>
+                    <p class="text-muted mb-4">Add your educational qualifications</p>
+                    
+                    <form method="POST">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        <div id="education-container">
+                            {% if step2_data and 'institution[]' in step2_data %}
+                                {% for i in range(step2_data['institution[]']|length) %}
+                                    <div class="education-entry mb-4 p-3" style="background: var(--bg-light); border-radius: 8px;">
+                                        <button type="button" class="delete-entry-btn" onclick="removeEducation(this)"><i class="fas fa-trash"></i> Remove</button>
+                                        <div class="mb-3">
+                                            <label class="form-label">Institution*</label>
+                                            <input type="text" class="form-control preview-field" name="institution[]" value="{{ step2_data['institution[]'][i] }}" required>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Degree*</label>
+                                                <input type="text" class="form-control preview-field" name="degree[]" value="{{ step2_data.get('degree[]', [''])[i] }}" placeholder="e.g., B.Tech" required>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Field of Study*</label>
+                                                <input type="text" class="form-control preview-field" name="field_of_study[]" value="{{ step2_data.get('field_of_study[]', [''])[i] }}" placeholder="e.g., Computer Science" required>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-4 mb-3">
+                                                <label class="form-label">Start Date</label>
+                                                <input type="text" class="form-control preview-field" name="edu_start_date[]" value="{{ step2_data.get('edu_start_date[]', [''])[i] }}" placeholder="2020">
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <label class="form-label">End Date</label>
+                                                <input type="text" class="form-control preview-field" name="edu_end_date[]" value="{{ step2_data.get('edu_end_date[]', [''])[i] }}" placeholder="2024">
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <label class="form-label">Grade/GPA</label>
+                                                <input type="text" class="form-control preview-field" name="grade[]" value="{{ step2_data.get('grade[]', [''])[i] }}" placeholder="8.5/10">
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                <div class="education-entry mb-4 p-3" style="background: var(--bg-light); border-radius: 8px;">
+                                    <div class="mb-3">
+                                        <label class="form-label">Institution*</label>
+                                        <input type="text" class="form-control preview-field" name="institution[]" required>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Degree*</label>
+                                            <input type="text" class="form-control preview-field" name="degree[]" placeholder="e.g., B.Tech" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Field of Study*</label>
+                                            <input type="text" class="form-control preview-field" name="field_of_study[]" placeholder="e.g., Computer Science" required>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3">
+                                            <label class="form-label">Start Date</label>
+                                            <input type="text" class="form-control preview-field" name="edu_start_date[]" placeholder="2020">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label class="form-label">End Date</label>
+                                            <input type="text" class="form-control preview-field" name="edu_end_date[]" placeholder="2024">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label class="form-label">Grade/GPA</label>
+                                            <input type="text" class="form-control preview-field" name="grade[]" placeholder="8.5/10">
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <button type="button" class="btn btn-outline-primary mb-4" onclick="addEducation()">
+                            <i class="fas fa-plus"></i> Add Another Education
+                        </button>
+                        
+                        <div class="d-flex justify-content-between">
+                            <a href="{{ url_for('onboarding_step1') }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                Next: Experience <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-5">
+            <div class="preview-panel">
+                <h5 class="text-center mb-4" style="opacity: 0.9;">Live Preview</h5>
+                <div class="preview-section">
+                    <div class="preview-section-title"><i class="fas fa-graduation-cap"></i> Education</div>
+                    <div id="previewEducation">No education added yet...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function addEducation() {
+    const container = document.getElementById('education-container');
+    const newEntry = `
+        <div class="education-entry mb-4 p-3" style="background: var(--bg-light); border-radius: 8px;">
+            <button type="button" class="delete-entry-btn" onclick="removeEducation(this)"><i class="fas fa-trash"></i> Remove</button>
+            <div class="mb-3">
+                <label class="form-label">Institution*</label>
+                <input type="text" class="form-control preview-field" name="institution[]" required>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Degree*</label>
+                    <input type="text" class="form-control preview-field" name="degree[]" placeholder="e.g., B.Tech" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Field of Study*</label>
+                    <input type="text" class="form-control preview-field" name="field_of_study[]" placeholder="e.g., Computer Science" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Start Date</label>
+                    <input type="text" class="form-control preview-field" name="edu_start_date[]" placeholder="2020">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">End Date</label>
+                    <input type="text" class="form-control preview-field" name="edu_end_date[]" placeholder="2024">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Grade/GPA</label>
+                    <input type="text" class="form-control preview-field" name="grade[]" placeholder="8.5/10">
+                </div>
+            </div>
+        </div>
+    `;
+    container.insertAdjacentHTML('beforeend', newEntry);
+    attachPreviewListeners();
+    updatePreview();
+}
+
+function removeEducation(btn) {
+    const entries = document.querySelectorAll('.education-entry');
+    if (entries.length > 1) {
+        btn.closest('.education-entry').remove();
+        updatePreview();
+    } else {
+        alert('You must have at least one education entry.');
+    }
+}
+
+function updatePreview() {
+    const institutions = document.getElementsByName('institution[]');
+    const degrees = document.getElementsByName('degree[]');
+    const fields = document.getElementsByName('field_of_study[]');
+    const startDates = document.getElementsByName('edu_start_date[]');
+    const endDates = document.getElementsByName('edu_end_date[]');
+    const grades = document.getElementsByName('grade[]');
+    
+    let html = '';
+    for (let i = 0; i < institutions.length; i++) {
+        if (institutions[i].value || degrees[i].value) {
+            html += `<div class="preview-item">
+                <div class="preview-item-title">${degrees[i].value || 'Degree'} in ${fields[i].value || 'Field of Study'}</div>
+                <div>${institutions[i].value || 'Institution'}</div>
+                <div style="font-size: 12px; opacity: 0.8; margin-top: 5px;">
+                    ${startDates[i].value || 'Start'} - ${endDates[i].value || 'End'}
+                    ${grades[i].value ? ' • Grade: ' + grades[i].value : ''}
+                </div>
+            </div>`;
+        }
+    }
+    document.getElementById('previewEducation').innerHTML = html || 'No education added yet...';
+}
+
+function attachPreviewListeners() {
+    document.querySelectorAll('.preview-field').forEach(field => {
+        field.removeEventListener('input', updatePreview);
+        field.addEventListener('input', updatePreview);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    attachPreviewListeners();
+    updatePreview();
+});
+</script>
+{% endblock %}

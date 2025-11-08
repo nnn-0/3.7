@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Complete Profile{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="onboarding-steps mb-5">
+        <div class="onboarding-step completed">
+            <div class="onboarding-step-circle"><i class="fas fa-check"></i></div>
+            <small>Personal Info</small>
+        </div>
+        <div class="onboarding-step completed">
+            <div class="onboarding-step-circle"><i class="fas fa-check"></i></div>
+            <small>Education</small>
+        </div>
+        <div class="onboarding-step completed">
+            <div class="onboarding-step-circle"><i class="fas fa-check"></i></div>
+            <small>Experience</small>
+        </div>
+        <div class="onboarding-step completed">
+            <div class="onboarding-step-circle"><i class="fas fa-check"></i></div>
+            <small>Skills</small>
+        </div>
+        <div class="onboarding-step active">
+            <div class="onboarding-step-circle">5</div>
+            <small>Complete</small>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-0" style="border-radius: 12px;">
+                <div class="card-body p-5">
+                    <h3 class="mb-1">Final Step - Upload Documents</h3>
+                    <p class="text-muted mb-4">Upload your profile photo and resume to complete your profile</p>
+                    
+                    <form method="POST" enctype="multipart/form-data">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        <div class="mb-4">
+                            <label for="profile_photo" class="form-label">Profile Photo</label>
+                            <input type="file" class="form-control" id="profile_photo" name="profile_photo" accept="image/*">
+                            <small class="text-muted">Recommended: Square image, at least 400x400px</small>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="resume" class="form-label">Resume/CV*</label>
+                            <input type="file" class="form-control" id="resume" name="resume" accept=".pdf,.doc,.docx" required>
+                            <small class="text-muted">PDF, DOC, or DOCX format</small>
+                        </div>
+                        
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i> Your profile will be reviewed by our admin team before being featured on the platform.
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="{{ url_for('onboarding_step4') }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </a>
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-check-circle"></i> Complete Profile
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

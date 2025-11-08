@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}Onboarding - Skills{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="onboarding-steps mb-5">
+        <div class="onboarding-step completed">
+            <div class="onboarding-step-circle"><i class="fas fa-check"></i></div>
+            <small>Personal Info</small>
+        </div>
+        <div class="onboarding-step completed">
+            <div class="onboarding-step-circle"><i class="fas fa-check"></i></div>
+            <small>Education</small>
+        </div>
+        <div class="onboarding-step completed">
+            <div class="onboarding-step-circle"><i class="fas fa-check"></i></div>
+            <small>Experience</small>
+        </div>
+        <div class="onboarding-step active">
+            <div class="onboarding-step-circle">4</div>
+            <small>Skills</small>
+        </div>
+        <div class="onboarding-step">
+            <div class="onboarding-step-circle">5</div>
+            <small>Complete</small>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-0" style="border-radius: 12px;">
+                <div class="card-body p-5">
+                    <h3 class="mb-1">Skills & Certifications</h3>
+                    <p class="text-muted mb-4">Showcase your technical and professional skills</p>
+                    
+                    <form method="POST">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        <h5 class="mb-3">Skills</h5>
+                        <div id="skills-container">
+                            <div class="skill-entry mb-3">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <label class="form-label">Skill Name*</label>
+                                        <input type="text" class="form-control" name="skill_name[]" required placeholder="e.g., Python, React, Marketing">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Proficiency*</label>
+                                        <select class="form-select" name="proficiency[]" required>
+                                            <option value="Beginner">Beginner</option>
+                                            <option value="Intermediate">Intermediate</option>
+                                            <option value="Advanced">Advanced</option>
+                                            <option value="Expert">Expert</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="button" class="btn btn-outline-primary btn-sm mb-4" onclick="addSkill()">
+                            <i class="fas fa-plus"></i> Add Skill
+                        </button>
+                        
+                        <hr class="my-4">
+                        
+                        <h5 class="mb-3">Certifications (Optional)</h5>
+                        <div id="cert-container">
+                            <div class="cert-entry mb-3 p-3" style="background: var(--bg-light); border-radius: 8px;">
+                                <div class="mb-3">
+                                    <label class="form-label">Certification Name</label>
+                                    <input type="text" class="form-control" name="cert_name[]" placeholder="e.g., AWS Certified Developer">
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Issuing Organization</label>
+                                        <input type="text" class="form-control" name="cert_issuer[]" placeholder="e.g., Amazon Web Services">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Issue Date</label>
+                                        <input type="text" class="form-control" name="cert_date[]" placeholder="Jan 2024">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Credential URL</label>
+                                    <input type="url" class="form-control" name="cert_url[]" placeholder="https://...">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="button" class="btn btn-outline-primary btn-sm mb-4" onclick="addCertification()">
+                            <i class="fas fa-plus"></i> Add Certification
+                        </button>
+                        
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="{{ url_for('onboarding_step3') }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                Final Step <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function addSkill() {
+    const container = document.getElementById('skills-container');
+    const newEntry = `
+        <div class="skill-entry mb-3">
+            <div class="row">
+                <div class="col-md-8">
+                    <label class="form-label">Skill Name*</label>
+                    <input type="text" class="form-control" name="skill_name[]" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Proficiency*</label>
+                    <select class="form-select" name="proficiency[]" required>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                        <option value="Expert">Expert</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    `;
+    container.insertAdjacentHTML('beforeend', newEntry);
+}
+
+function addCertification() {
+    const container = document.getElementById('cert-container');
+    const newEntry = `
+        <div class="cert-entry mb-3 p-3" style="background: var(--bg-light); border-radius: 8px;">
+            <div class="mb-3">
+                <label class="form-label">Certification Name</label>
+                <input type="text" class="form-control" name="cert_name[]">
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Issuing Organization</label>
+                    <input type="text" class="form-control" name="cert_issuer[]">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Issue Date</label>
+                    <input type="text" class="form-control" name="cert_date[]">
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Credential URL</label>
+                <input type="url" class="form-control" name="cert_url[]">
+            </div>
+        </div>
+    `;
+    container.insertAdjacentHTML('beforeend', newEntry);
+}
+</script>
+{% endblock %}

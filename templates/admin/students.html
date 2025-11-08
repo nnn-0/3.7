@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students Management - StudentSmart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="row g-0">
+        <div class="col-md-2 admin-sidebar">
+            <div class="p-4">
+                <h4 class="text-white"><i class="fas fa-graduation-cap"></i> StudentSmart</h4>
+                <small class="text-white-50">Admin Panel</small>
+            </div>
+            <nav class="nav flex-column">
+                <a class="nav-link" href="{{ url_for('admin_dashboard') }}">
+                    <i class="fas fa-dashboard"></i> Dashboard
+                </a>
+                <a class="nav-link active" href="{{ url_for('admin_students') }}">
+                    <i class="fas fa-users"></i> Students
+                </a>
+                <a class="nav-link" href="{{ url_for('admin_internships') }}">
+                    <i class="fas fa-briefcase"></i> Internships
+                </a>
+                <a class="nav-link" href="{{ url_for('admin_applications') }}">
+                    <i class="fas fa-file-alt"></i> Applications
+                </a>
+                <a class="nav-link" href="{{ url_for('admin_users') }}">
+                    <i class="fas fa-user-shield"></i> Admin Users
+                </a>
+                <a class="nav-link" href="{{ url_for('audit_logs') }}">
+                    <i class="fas fa-history"></i> Audit Logs
+                </a>
+                <hr style="border-color: rgba(255,255,255,0.2);">
+                <a class="nav-link" href="{{ url_for('index') }}">
+                    <i class="fas fa-home"></i> View Site
+                </a>
+                <a class="nav-link" href="{{ url_for('logout') }}">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </nav>
+        </div>
+        
+        <div class="col-md-10">
+            <div class="admin-header">
+                <h3>Students Management</h3>
+                <p class="text-muted mb-0">Manage and review student profiles</p>
+            </div>
+            
+            <div class="p-4">
+                <div class="card shadow-sm border-0 mb-4" style="border-radius: 12px;">
+                    <div class="card-body p-4">
+                        <form method="GET" class="row g-3">
+                            <div class="col-md-3">
+                                <input type="text" class="form-control" name="search" placeholder="Search by name or email..." value="{{ request.args.get('search', '') }}">
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" name="college">
+                                    <option value="">All Colleges</option>
+                                    {% for college in colleges %}
+                                        <option value="{{ college }}" {% if request.args.get('college') == college %}selected{% endif %}>{{ college }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" name="state">
+                                    <option value="">All States</option>
+                                    {% for state in states %}
+                                        <option value="{{ state }}" {% if request.args.get('state') == state %}selected{% endif %}>{{ state }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="fas fa-search"></i> Filter
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="card shadow-sm border-0" style="border-radius: 12px;">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>College</th>
+                                        <th>State</th>
+                                        <th>Status</th>
+                                        <th>Registered</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for student in students %}
+                                    <tr>
+                                        <td><strong>{{ student.name }}</strong></td>
+                                        <td>{{ student.email }}</td>
+                                        <td>{{ student.profile.college or '-' }}</td>
+                                        <td>{{ student.profile.state or '-' }}</td>
+                                        <td>
+                                            {% if student.profile.status == 'approved' %}
+                                                <span class="badge badge-success">Approved</span>
+                                            {% elif student.profile.status == 'pending' %}
+                                                <span class="badge badge-warning">Pending</span>
+                                            {% else %}
+                                                <span class="badge" style="background: #fee; color: #c00;">Rejected</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ student.created_at.strftime('%b %d, %Y') }}</td>
+                                        <td>
+                                            <a href="{{ url_for('admin_student_detail', id=student.id) }}" class="btn btn-sm btn-outline-primary">
+                                                View Details
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

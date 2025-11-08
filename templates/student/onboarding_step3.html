@@ -1,0 +1,283 @@
+{% extends "base.html" %}
+
+{% block title %}Onboarding - Experience{% endblock %}
+
+{% block content %}
+<style>
+    .preview-panel {
+        position: sticky;
+        top: 20px;
+        background: #f9fafb;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 30px;
+        color: #1f2937;
+        max-height: 80vh;
+        overflow-y: auto;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .preview-section {
+        margin-bottom: 20px;
+    }
+    .preview-section-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e5e7eb;
+        color: #111827;
+    }
+    .preview-item {
+        background: white;
+        border: 1px solid #e5e7eb;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        font-size: 13px;
+        color: #374151;
+    }
+    .preview-item-title {
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: #111827;
+    }
+    .experience-entry {
+        position: relative;
+    }
+    .delete-entry-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: #dc3545;
+        border: none;
+        color: white;
+        padding: 5px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 13px;
+        z-index: 10;
+    }
+    .delete-entry-btn:hover {
+        background: #c82333;
+    }
+</style>
+
+<div class="container my-5">
+    <div class="onboarding-steps mb-5">
+        <div class="onboarding-step completed">
+            <div class="onboarding-step-circle"><i class="fas fa-check"></i></div>
+            <small>Personal Info</small>
+        </div>
+        <div class="onboarding-step completed">
+            <div class="onboarding-step-circle"><i class="fas fa-check"></i></div>
+            <small>Education</small>
+        </div>
+        <div class="onboarding-step active">
+            <div class="onboarding-step-circle">3</div>
+            <small>Experience</small>
+        </div>
+        <div class="onboarding-step">
+            <div class="onboarding-step-circle">4</div>
+            <small>Skills</small>
+        </div>
+        <div class="onboarding-step">
+            <div class="onboarding-step-circle">5</div>
+            <small>Complete</small>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-7">
+            <div class="card shadow border-0" style="border-radius: 12px;">
+                <div class="card-body p-5">
+                    <h3 class="mb-1">Work Experience</h3>
+                    <p class="text-muted mb-4">Add your internships, projects, and work experience</p>
+                    
+                    <form method="POST">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        <div id="experience-container">
+                            {% if step3_data and 'company[]' in step3_data %}
+                                {% for i in range(step3_data['company[]']|length) %}
+                                    <div class="experience-entry mb-4 p-3" style="background: var(--bg-light); border-radius: 8px;">
+                                        <button type="button" class="delete-entry-btn" onclick="removeExperience(this)"><i class="fas fa-trash"></i> Remove</button>
+                                        <div class="mb-3">
+                                            <label class="form-label">Company/Organization*</label>
+                                            <input type="text" class="form-control preview-field" name="company[]" value="{{ step3_data['company[]'][i] }}" required>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Position/Role*</label>
+                                                <input type="text" class="form-control preview-field" name="position[]" value="{{ step3_data.get('position[]', [''])[i] }}" required>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Location</label>
+                                                <input type="text" class="form-control preview-field" name="exp_location[]" value="{{ step3_data.get('exp_location[]', [''])[i] }}">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Start Date</label>
+                                                <input type="text" class="form-control preview-field" name="exp_start_date[]" value="{{ step3_data.get('exp_start_date[]', [''])[i] }}" placeholder="Jan 2023">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">End Date</label>
+                                                <input type="text" class="form-control preview-field" name="exp_end_date[]" value="{{ step3_data.get('exp_end_date[]', [''])[i] }}" placeholder="Present">
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Description</label>
+                                            <textarea class="form-control preview-field" name="exp_description[]" rows="3" placeholder="Describe your responsibilities and achievements...">{{ step3_data.get('exp_description[]', [''])[i] }}</textarea>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                <div class="experience-entry mb-4 p-3" style="background: var(--bg-light); border-radius: 8px;">
+                                    <div class="mb-3">
+                                        <label class="form-label">Company/Organization*</label>
+                                        <input type="text" class="form-control preview-field" name="company[]" required>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Position/Role*</label>
+                                            <input type="text" class="form-control preview-field" name="position[]" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Location</label>
+                                            <input type="text" class="form-control preview-field" name="exp_location[]">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Start Date</label>
+                                            <input type="text" class="form-control preview-field" name="exp_start_date[]" placeholder="Jan 2023">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">End Date</label>
+                                            <input type="text" class="form-control preview-field" name="exp_end_date[]" placeholder="Present">
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Description</label>
+                                        <textarea class="form-control preview-field" name="exp_description[]" rows="3" placeholder="Describe your responsibilities and achievements..."></textarea>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <button type="button" class="btn btn-outline-primary mb-4" onclick="addExperience()">
+                            <i class="fas fa-plus"></i> Add Another Experience
+                        </button>
+                        
+                        <div class="d-flex justify-content-between">
+                            <a href="{{ url_for('onboarding_step2') }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                Next: Skills <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-5">
+            <div class="preview-panel">
+                <h5 class="text-center mb-4" style="opacity: 0.9;">Live Preview</h5>
+                <div class="preview-section">
+                    <div class="preview-section-title"><i class="fas fa-briefcase"></i> Work Experience</div>
+                    <div id="previewExperience">No experience added yet...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function addExperience() {
+    const container = document.getElementById('experience-container');
+    const newEntry = `
+        <div class="experience-entry mb-4 p-3" style="background: var(--bg-light); border-radius: 8px;">
+            <button type="button" class="delete-entry-btn" onclick="removeExperience(this)"><i class="fas fa-trash"></i> Remove</button>
+            <div class="mb-3">
+                <label class="form-label">Company/Organization*</label>
+                <input type="text" class="form-control preview-field" name="company[]" required>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Position/Role*</label>
+                    <input type="text" class="form-control preview-field" name="position[]" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Location</label>
+                    <input type="text" class="form-control preview-field" name="exp_location[]">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Start Date</label>
+                    <input type="text" class="form-control preview-field" name="exp_start_date[]" placeholder="Jan 2023">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">End Date</label>
+                    <input type="text" class="form-control preview-field" name="exp_end_date[]" placeholder="Present">
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea class="form-control preview-field" name="exp_description[]" rows="3" placeholder="Describe your responsibilities and achievements..."></textarea>
+            </div>
+        </div>
+    `;
+    container.insertAdjacentHTML('beforeend', newEntry);
+    attachPreviewListeners();
+    updatePreview();
+}
+
+function removeExperience(btn) {
+    const entries = document.querySelectorAll('.experience-entry');
+    if (entries.length > 1) {
+        btn.closest('.experience-entry').remove();
+        updatePreview();
+    } else {
+        alert('You must have at least one experience entry.');
+    }
+}
+
+function updatePreview() {
+    const companies = document.getElementsByName('company[]');
+    const positions = document.getElementsByName('position[]');
+    const locations = document.getElementsByName('exp_location[]');
+    const startDates = document.getElementsByName('exp_start_date[]');
+    const endDates = document.getElementsByName('exp_end_date[]');
+    const descriptions = document.getElementsByName('exp_description[]');
+    
+    let html = '';
+    for (let i = 0; i < companies.length; i++) {
+        if (companies[i].value || positions[i].value) {
+            html += `<div class="preview-item">
+                <div class="preview-item-title">${positions[i].value || 'Position'}</div>
+                <div>${companies[i].value || 'Company'}${locations[i].value ? ' • ' + locations[i].value : ''}</div>
+                <div style="font-size: 12px; opacity: 0.8; margin-top: 5px;">
+                    ${startDates[i].value || 'Start'} - ${endDates[i].value || 'End'}
+                </div>
+                ${descriptions[i].value ? '<div style="font-size: 12px; margin-top: 8px; opacity: 0.9;">' + descriptions[i].value + '</div>' : ''}
+            </div>`;
+        }
+    }
+    document.getElementById('previewExperience').innerHTML = html || 'No experience added yet...';
+}
+
+function attachPreviewListeners() {
+    document.querySelectorAll('.preview-field').forEach(field => {
+        field.removeEventListener('input', updatePreview);
+        field.addEventListener('input', updatePreview);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    attachPreviewListeners();
+    updatePreview();
+});
+</script>
+{% endblock %}

@@ -1,0 +1,1766 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<style>
+/* Toptal-Style Hero Section */
+.premium-hero {
+    background: #e8eef3;
+    padding: 36px 0 12px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content-wrapper {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.hero-title .highlight {
+    color: #204ecf;
+    position: relative;
+    text-decoration: underline;
+    text-decoration-color: #204ecf;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    color: #475569;
+    max-width: 520px;
+    margin-bottom: 2rem;
+    line-height: 1.7;
+    font-weight: 400;
+}
+
+.hero-cta-group {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Hero Carousel - Right Side of Hero Section */
+.hero-carousel-container {
+    padding: 0;
+}
+
+.hero-carousel-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #0f172a;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.hero-carousel-subtitle {
+    font-size: 0.95rem;
+    color: #64748b;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.hero-carousel-wrapper {
+    overflow: hidden;
+}
+
+.hero-carousel-track {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.hero-carousel-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 0;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    overflow: hidden;
+    height: 160px;
+}
+
+.hero-carousel-card:hover {
+    transform: translateX(4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    border-color: #cbd5e1;
+    text-decoration: none;
+    color: inherit;
+}
+
+.hero-card-avatar-wrapper {
+    flex: 0 0 120px;
+    position: relative;
+    overflow: hidden;
+    background: #f1f5f9;
+}
+
+.hero-card-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-card-avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #204ecf 0%, #4f46e5 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 40px;
+    font-weight: 700;
+}
+
+.hero-card-details {
+    flex: 1;
+    padding: 16px 14px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero-card-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #2563eb;
+    margin-bottom: 6px;
+    line-height: 1.2;
+}
+
+.hero-card-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.65rem;
+    color: #10b981;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.hero-card-verified i {
+    font-size: 10px;
+}
+
+.hero-card-role {
+    color: #64748b;
+    font-size: 0.7rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.hero-card-role i {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.hero-card-company {
+    padding-top: 8px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.hero-card-company-label {
+    font-size: 0.55rem;
+    color: #94a3b8;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+}
+
+.hero-card-company-name {
+    color: #0f172a;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.btn-premium {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-premium-primary {
+    background: #204ecf;
+    color: white;
+    border: 2px solid #204ecf;
+}
+
+.btn-premium-primary:hover {
+    background: #1a3ba3;
+    border-color: #1a3ba3;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(32, 78, 207, 0.2);
+}
+
+.btn-premium-outline {
+    background: transparent;
+    color: #204ecf;
+    border: 2px solid #e2e8f0;
+}
+
+.btn-premium-outline:hover {
+    background: #f8fafc;
+    border-color: #204ecf;
+    color: #204ecf;
+    transform: translateY(-2px);
+}
+
+/* Auto-Scrolling Student Carousel - Integrated into Hero */
+.scrolling-carousel-section {
+    padding: 20px 0 80px 0;
+    background: #e8eef3;
+    overflow: hidden;
+    position: relative;
+}
+
+.scrolling-carousel-wrapper {
+    position: relative;
+    padding: 20px 0;
+}
+
+.scrolling-carousel-container {
+    display: flex;
+    overflow: hidden;
+    position: relative;
+    margin: 0 auto;
+}
+
+.scrolling-carousel-track {
+    display: flex;
+    gap: 24px;
+    animation: scroll 50s linear infinite;
+    will-change: transform;
+    padding: 10px 0;
+}
+
+.scrolling-carousel-track:hover {
+    animation-play-state: paused;
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.carousel-student-card {
+    flex: 0 0 340px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 0;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    overflow: hidden;
+    position: relative;
+    height: 240px;
+}
+
+.carousel-student-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    border-color: #cbd5e1;
+    text-decoration: none;
+    color: inherit;
+}
+
+.carousel-avatar-wrapper {
+    flex: 0 0 140px;
+    position: relative;
+    overflow: hidden;
+    background: #f1f5f9;
+}
+
+.carousel-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.carousel-avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #204ecf 0%, #4f46e5 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 50px;
+    font-weight: 700;
+}
+
+.carousel-student-details {
+    flex: 1;
+    padding: 20px 18px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.world-map-bg {
+    display: none;
+}
+
+.carousel-student-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #2563eb;
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.carousel-verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.7rem;
+    color: #10b981;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.carousel-verified-badge i {
+    font-size: 11px;
+}
+
+.carousel-student-role {
+    color: #64748b;
+    font-size: 0.8rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.carousel-student-role i {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.carousel-company-section {
+    padding-top: 10px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.carousel-company-label {
+    font-size: 0.6rem;
+    color: #94a3b8;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+
+.carousel-company-name {
+    color: #0f172a;
+    font-size: 0.95rem;
+    font-weight: 700;
+    display: block;
+}
+
+.carousel-company-name i {
+    font-size: 14px;
+    color: #64748b;
+    margin-right: 4px;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-title-premium {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.section-subtitle-premium {
+    font-size: 1.1rem;
+    color: #64748b;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Internship Cards */
+.premium-internship-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 28px;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.premium-internship-card:hover {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    transform: translateY(-4px);
+    border-color: #cbd5e1;
+}
+
+.internship-badge-active {
+    background: #d1fae5;
+    color: #065f46;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Process Steps */
+.premium-process-section {
+    background: #f8fafc;
+    padding: 100px 0;
+    margin: 80px 0;
+    border-radius: 24px;
+}
+
+.process-step-premium {
+    text-align: center;
+    padding: 20px;
+    transition: transform 0.3s ease;
+}
+
+.process-step-premium:hover {
+    transform: translateY(-5px);
+}
+
+.process-number-premium {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 3px solid #204ecf;
+    color: #204ecf;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.process-step-premium:hover .process-number-premium {
+    background: #204ecf;
+    color: white;
+    transform: scale(1.1);
+}
+
+.process-arrow {
+    color: #cbd5e1;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Category Cards */
+.premium-category-section {
+    padding: 100px 0;
+    background: #f8fafc;
+    margin: 60px 0;
+    border-radius: 24px;
+}
+
+.category-card-premium {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 32px;
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+.category-card-premium:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    border-color: #cbd5e1;
+}
+
+.category-icon-premium {
+    width: 56px;
+    height: 56px;
+    background: #eff6ff;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #204ecf;
+    font-size: 24px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.category-card-premium:hover .category-icon-premium {
+    background: #204ecf;
+    color: white;
+    transform: rotate(5deg);
+}
+
+.category-card-premium.highlight {
+    background: linear-gradient(135deg, #204ecf 0%, #4f46e5 100%);
+    color: white;
+    border: none;
+}
+
+.category-card-premium.highlight h5,
+.category-card-premium.highlight p {
+    color: white;
+}
+
+.category-card-premium.highlight .category-icon-premium {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+/* Features Section */
+.premium-features-section {
+    padding: 80px 0;
+}
+
+.feature-card-premium {
+    text-align: center;
+    padding: 32px 20px;
+    transition: transform 0.3s ease;
+}
+
+.feature-card-premium:hover {
+    transform: translateY(-8px);
+}
+
+.feature-icon-premium {
+    width: 72px;
+    height: 72px;
+    background: #eff6ff;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #204ecf;
+    font-size: 32px;
+    margin-bottom: 24px;
+    transition: all 0.3s ease;
+}
+
+.feature-card-premium:hover .feature-icon-premium {
+    background: #204ecf;
+    color: white;
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Smooth Scroll Animation */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease-out;
+}
+
+.animate-on-scroll.animated {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hero Layout - Two Column Flex */
+.hero-layout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    min-height: 480px;
+}
+
+.hero-left {
+    flex: 0 0 auto;
+    max-width: 520px;
+}
+
+.hero-right {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Featured Student Container with Rotation */
+.toptal-featured-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+}
+
+/* Featured Slide Fade Transitions */
+.featured-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+    pointer-events: none;
+}
+
+.featured-slide.active {
+    position: relative;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.featured-slide.fading-out {
+    opacity: 0;
+}
+
+.featured-slide.fading-in {
+    opacity: 1;
+}
+
+/* Hero Media Stack - Groups Image + Info Card (NO background container) */
+.hero-media-stack {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+.hero-media-stack:hover {
+    text-decoration: none;
+}
+
+/* Hero Photo Wrapper */
+.hero-photo-wrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.hero-featured-photo {
+    width: 380px;
+    height: 420px;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 24px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12);
+    transition: all 0.3s ease;
+}
+
+.hero-featured-photo:hover {
+    transform: scale(1.02);
+    box-shadow: 0 15px 60px rgba(0, 0, 0, 0.15);
+}
+
+.hero-photo-placeholder {
+    width: 380px;
+    height: 420px;
+    background: linear-gradient(135deg, #204ecf 0%, #4f46e5 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 100px;
+    font-weight: 700;
+    border-radius: 24px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12);
+}
+
+/* Hero Info Card */
+.hero-info-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+    min-width: 260px;
+    max-width: 280px;
+    transition: all 0.3s ease;
+}
+
+.hero-media-stack:hover .hero-info-card {
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.12);
+}
+
+.toptal-world-map {
+    width: 100%;
+    height: 80px;
+    background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjgwIiB2aWV3Qm94PSIwIDAgMjAwIDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Ik0yMCA0MEw0MCAzMEw2MCA0MEw4MCAzMEwxMDAgNDBMMTIwIDMwTDE0MCA0MEwxNjAgMzBMMTgwIDQwIiBzdHJva2U9IiNlNWU3ZWIiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjIgMiIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjQwIiByPSI0IiBmaWxsPSIjMjA0ZWNmIi8+PC9zdmc+') no-repeat center;
+    background-size: contain;
+    margin-bottom: 16px;
+    opacity: 0.6;
+}
+
+.toptal-student-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 12px;
+    line-height: 1.2;
+}
+
+.toptal-verified-tag {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: #10b981;
+    font-weight: 600;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.toptal-verified-tag i {
+    margin-top: 2px;
+    font-size: 14px;
+}
+
+.toptal-skill-icon {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-bottom: 16px;
+    padding: 8px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.toptal-skill-icon i {
+    font-size: 18px;
+    color: #204ecf;
+}
+
+.toptal-previous-at {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.toptal-previous-label {
+    font-size: 0.65rem;
+    color: #94a3b8;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.toptal-company-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+/* Toptal-Style Horizontal Carousel */
+.toptal-carousel-section {
+    background: #e8eef3;
+    padding: 12px 0 40px 0;
+    overflow: hidden;
+}
+
+.toptal-carousel-wrapper {
+    position: relative;
+}
+
+.toptal-carousel-container {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 #f1f5f9;
+    padding: 20px 0;
+    scroll-behavior: smooth;
+}
+
+.carousel-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: white;
+    border: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.carousel-nav-btn:hover {
+    background: #204ecf;
+    color: white;
+    border-color: #204ecf;
+    box-shadow: 0 6px 18px rgba(32, 78, 207, 0.3);
+}
+
+.carousel-nav-btn.left {
+    left: 10px;
+}
+
+.carousel-nav-btn.right {
+    right: 10px;
+}
+
+.toptal-carousel-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.toptal-carousel-container::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+.toptal-carousel-container::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+.toptal-carousel-container::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+.toptal-carousel-track {
+    display: flex;
+    gap: 24px;
+    padding: 10px 20px;
+    width: max-content;
+}
+
+/* Carousel Card with Highlighting */
+.carousel-student-card {
+    flex: 0 0 340px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.5s ease-out;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    height: 200px;
+    opacity: 0.6;
+    transform: scale(0.95);
+}
+
+.carousel-student-card.active-card {
+    opacity: 1;
+    transform: scale(1);
+    border-color: #204ecf;
+    box-shadow: 0 8px 24px rgba(32, 78, 207, 0.2);
+}
+
+.carousel-student-card:hover {
+    transform: translateY(-6px) scale(1);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    border-color: #cbd5e1;
+    text-decoration: none;
+    opacity: 1;
+}
+
+.carousel-avatar-wrapper {
+    flex: 0 0 140px;
+    overflow: hidden;
+    background: #f1f5f9;
+}
+
+.carousel-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carousel-avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #204ecf 0%, #4f46e5 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 48px;
+    font-weight: 700;
+}
+
+.carousel-student-details {
+    flex: 1;
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.carousel-student-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #2563eb;
+    margin-bottom: 8px;
+}
+
+.carousel-verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.7rem;
+    color: #10b981;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.carousel-student-role {
+    color: #64748b;
+    font-size: 0.8rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.carousel-company-section {
+    padding-top: 10px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.carousel-company-label {
+    font-size: 0.6rem;
+    color: #94a3b8;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.carousel-company-name {
+    color: #0f172a;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-layout {
+        flex-direction: column;
+        gap: 40px;
+        min-height: auto;
+    }
+    
+    .hero-left {
+        max-width: 100%;
+        text-align: center;
+    }
+    
+    .hero-right {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .hero-cta-group {
+        justify-content: center;
+    }
+    
+    .toptal-featured-container {
+        max-width: 100%;
+    }
+    
+    .hero-media-stack {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+    
+    .hero-photo-wrapper {
+        width: 100%;
+        max-width: 380px;
+    }
+    
+    .hero-featured-photo {
+        width: 100%;
+        max-width: 380px;
+        height: auto;
+    }
+    
+    .hero-photo-placeholder {
+        width: 100%;
+        max-width: 380px;
+        height: 420px;
+    }
+    
+    .hero-info-card {
+        max-width: 100%;
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-title {
+        font-size: 2.2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    
+    .section-title-premium {
+        font-size: 1.8rem;
+    }
+    
+    .carousel-student-card {
+        flex: 0 0 300px;
+        height: 180px;
+    }
+    
+    .carousel-nav-btn {
+        display: none;
+    }
+    
+    .hero-photo-placeholder {
+        font-size: 80px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Toptal-Style Hero Section -->
+<section class="premium-hero">
+    <div class="container">
+        <div class="hero-layout">
+            <!-- Left Column: Headline + Description + CTA -->
+            <div class="hero-left">
+                <div class="hero-content">
+                    <h1 class="hero-title" data-testid="hero-title">
+                        <span class="highlight">India's #1</span> Student Talent Platform
+                    </h1>
+                    <p class="hero-subtitle" data-testid="hero-subtitle">
+                        StudentSmart is an exclusive network of the top software developers, designers, marketing experts, management consultants, product managers, and project managers in the world. Top companies hire StudentSmart talent for their most important projects.
+                    </p>
+                    <div class="hero-cta-group">
+                        <a href="{{ url_for('student_register') if not current_user.is_authenticated else url_for('student_dashboard') }}" 
+                           class="btn-premium btn-premium-primary" data-testid="hire-talent-btn">
+                            Hire Top Talent
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column: Featured Student Image + Info Card -->
+            {% if featured_students %}
+            <div class="hero-right">
+                <div class="toptal-featured-container" id="mainFeaturedContainer">
+                    {% for main_student in featured_students %}
+                    <div class="featured-slide {% if loop.index0 == 0 %}active{% endif %}" data-student-index="{{ loop.index0 }}">
+                        <a href="{{ url_for('student_profile', slug=main_student.user.slug) }}" class="hero-media-stack">
+                            <div class="hero-photo-wrapper">
+                                {% if main_student.profile_photo %}
+                                    <img src="{{ url_for('static', filename=main_student.profile_photo) }}" 
+                                         alt="{{ main_student.user.name }}" 
+                                         class="hero-featured-photo">
+                                {% else %}
+                                    <div class="hero-photo-placeholder">
+                                        {{ main_student.user.name[:1] }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="hero-info-card">
+                                <div class="toptal-world-map"></div>
+                                <h3 class="toptal-student-name">{{ main_student.user.name }}</h3>
+                                <div class="toptal-verified-tag">
+                                    <i class="fas fa-check-circle"></i>
+                                    {% if main_student.skills %}
+                                        Verified Expert<br>in {{ main_student.skills[0].name }}
+                                    {% else %}
+                                        Verified Expert
+                                    {% endif %}
+                                </div>
+                                {% if main_student.skills and main_student.skills|length > 1 %}
+                                <div class="toptal-skill-icon">
+                                    <i class="fas fa-{{ 'python' if 'Python' in main_student.skills[0].name else 'code' if 'JavaScript' in main_student.skills[0].name else 'laptop-code' }}"></i>
+                                    {{ main_student.skills[0].proficiency if main_student.skills[0].proficiency else 'Expert' }}
+                                </div>
+                                {% endif %}
+                                <div class="toptal-previous-at">
+                                    <span class="toptal-previous-label">PREVIOUSLY AT</span>
+                                    <div class="toptal-company-name">
+                                        {% if main_student.experiences %}
+                                            {{ main_student.experiences[0].company }}
+                                        {% elif main_student.college %}
+                                            {{ main_student.college }}
+                                        {% else %}
+                                            Top Institution
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+{% if featured_students %}
+<!-- Horizontal Scrolling Carousel Below Hero -->
+<section class="toptal-carousel-section">
+    <div class="container-fluid">
+        <div class="toptal-carousel-wrapper">
+            <!-- Navigation Arrows -->
+            <button class="carousel-nav-btn left" id="carouselLeft">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="carousel-nav-btn right" id="carouselRight">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            
+            <div class="toptal-carousel-container" id="carouselContainer">
+                <div class="toptal-carousel-track" id="carouselTrack">
+                {% for profile in featured_students %}
+                <a href="{{ url_for('student_profile', slug=profile.user.slug) }}" 
+                   class="carousel-student-card" 
+                   data-student-index="{{ loop.index0 }}">
+                    <div class="carousel-avatar-wrapper">
+                        {% if profile.profile_photo %}
+                            <img src="{{ url_for('static', filename=profile.profile_photo) }}" 
+                                 alt="{{ profile.user.name }}" 
+                                 class="carousel-avatar">
+                        {% else %}
+                            <div class="carousel-avatar-placeholder">
+                                {{ profile.user.name[:1] }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="carousel-student-details">
+                        <div class="world-map-bg"></div>
+                        
+                        <h5 class="carousel-student-name">{{ profile.user.name }}</h5>
+                        
+                        <div class="carousel-verified-badge">
+                            <i class="fas fa-check-circle"></i> 
+                            {% if profile.skills %}
+                                Verified Expert in {{ profile.skills[0].name }}
+                            {% else %}
+                                Verified Professional
+                            {% endif %}
+                        </div>
+                        
+                        {% if profile.skills %}
+                            <p class="carousel-student-role">
+                                <i class="fas fa-briefcase"></i> {{ profile.skills[0].name }}
+                            </p>
+                        {% else %}
+                            <p class="carousel-student-role">
+                                <i class="fas fa-briefcase"></i> Student Professional
+                            </p>
+                        {% endif %}
+                        
+                        <div class="carousel-company-section">
+                            <div class="carousel-company-label">PREVIOUSLY AT</div>
+                            <div class="carousel-company-name">
+                                {% if profile.experiences %}
+                                    {{ profile.experiences[0].company|upper }}
+                                {% elif profile.college %}
+                                    {{ profile.college|upper }}
+                                {% else %}
+                                    TOP INSTITUTION
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // ===== Synchronized Hero & Carousel Controller =====
+    const featuredSlides = document.querySelectorAll('.featured-slide');
+    const carouselCards = document.querySelectorAll('.carousel-student-card');
+    const container = document.getElementById('carouselContainer');
+    const leftBtn = document.getElementById('carouselLeft');
+    const rightBtn = document.getElementById('carouselRight');
+    
+    let activeIndex = 0;
+    let autoAdvanceInterval;
+    let isPaused = false;
+    const INTERVAL_DURATION = 6000; // 6 seconds
+    const FADE_DURATION = 500; // 0.5s for fade transition
+    
+    // Get total number of unique students (excluding duplicates)
+    const totalStudents = featuredSlides.length;
+    
+    if (totalStudents > 1) {
+        // Function to update both hero and carousel
+        function updateDisplay(newIndex, withFade = true) {
+            const oldIndex = activeIndex;
+            activeIndex = newIndex % totalStudents;
+            
+            if (withFade) {
+                // Step 1: Fade out current hero
+                featuredSlides[oldIndex].classList.add('fading-out');
+                
+                // Step 2: After fade out (0.5s), swap content
+                setTimeout(function() {
+                    featuredSlides[oldIndex].classList.remove('active', 'fading-out');
+                    
+                    // Step 3: Fade in new hero
+                    featuredSlides[activeIndex].classList.add('active', 'fading-in');
+                    
+                    // Remove fading-in class after animation completes
+                    setTimeout(function() {
+                        featuredSlides[activeIndex].classList.remove('fading-in');
+                    }, FADE_DURATION);
+                }, FADE_DURATION);
+            } else {
+                // Instant switch without fade
+                featuredSlides[oldIndex].classList.remove('active');
+                featuredSlides[activeIndex].classList.add('active');
+            }
+            
+            // Update carousel highlighting
+            updateCarouselHighlight();
+            
+            // Scroll carousel to center the active card
+            scrollToActiveCard();
+        }
+        
+        // Function to highlight active carousel card
+        function updateCarouselHighlight() {
+            carouselCards.forEach(function(card) {
+                const cardIndex = parseInt(card.getAttribute('data-student-index'));
+                if (cardIndex === activeIndex) {
+                    card.classList.add('active-card');
+                } else {
+                    card.classList.remove('active-card');
+                }
+            });
+        }
+        
+        // Function to scroll carousel so active card is centered
+        function scrollToActiveCard() {
+            if (!container) return;
+            
+            // Find the first instance of the active card
+            const activeCard = Array.from(carouselCards).find(function(card) {
+                return parseInt(card.getAttribute('data-student-index')) === activeIndex;
+            });
+            
+            if (activeCard) {
+                activeCard.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'nearest',
+                    inline: 'center'
+                });
+            }
+        }
+        
+        // Auto-advance function
+        function startAutoAdvance() {
+            stopAutoAdvance(); // Clear any existing interval
+            autoAdvanceInterval = setInterval(function() {
+                if (!isPaused) {
+                    updateDisplay(activeIndex + 1, true);
+                }
+            }, INTERVAL_DURATION);
+        }
+        
+        // Stop auto-advance
+        function stopAutoAdvance() {
+            if (autoAdvanceInterval) {
+                clearInterval(autoAdvanceInterval);
+                autoAdvanceInterval = null;
+            }
+        }
+        
+        // Pause on user interaction
+        function pauseAutoAdvance() {
+            isPaused = true;
+            setTimeout(function() {
+                isPaused = false;
+            }, 3000); // Resume after 3 seconds of inactivity
+        }
+        
+        // Manual navigation - Left arrow
+        if (leftBtn) {
+            leftBtn.addEventListener('click', function() {
+                pauseAutoAdvance();
+                const newIndex = (activeIndex - 1 + totalStudents) % totalStudents;
+                updateDisplay(newIndex, true);
+            });
+        }
+        
+        // Manual navigation - Right arrow
+        if (rightBtn) {
+            rightBtn.addEventListener('click', function() {
+                pauseAutoAdvance();
+                updateDisplay(activeIndex + 1, true);
+            });
+        }
+        
+        // Carousel card click handler
+        carouselCards.forEach(function(card) {
+            card.addEventListener('click', function(e) {
+                const cardIndex = parseInt(this.getAttribute('data-student-index'));
+                if (cardIndex !== activeIndex) {
+                    e.preventDefault(); // Prevent navigation
+                    pauseAutoAdvance();
+                    updateDisplay(cardIndex, true);
+                }
+            });
+        });
+        
+        // Pause on scroll
+        if (container) {
+            container.addEventListener('scroll', function() {
+                pauseAutoAdvance();
+            });
+        }
+        
+        // Initialize: Set first card as active and start auto-advance
+        updateCarouselHighlight();
+        scrollToActiveCard();
+        startAutoAdvance();
+    }
+});
+</script>
+{% endif %}
+
+{% if internships %}
+<!-- Premium Internships Section -->
+<section class="container my-5 animate-on-scroll">
+    <div class="section-header">
+        <h2 class="section-title-premium" data-testid="internships-title">Latest Internship Opportunities</h2>
+        <p class="section-subtitle-premium">Explore exciting opportunities from top companies</p>
+    </div>
+    
+    <div class="row g-4">
+        {% for internship in internships %}
+        <div class="col-md-6">
+            <div class="premium-internship-card" data-testid="internship-card-{{ internship.id }}">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <h4 class="internship-title" style="font-weight: 700; color: #0f172a; margin-bottom: 8px;">{{ internship.title }}</h4>
+                        <p class="internship-company" style="color: #64748b; margin: 0;">
+                            <i class="fas fa-building"></i> {{ internship.company }}
+                        </p>
+                    </div>
+                    <span class="internship-badge-active">Active</span>
+                </div>
+                <div class="d-flex flex-wrap gap-3 mb-3" style="color: #64748b; font-size: 0.9rem;">
+                    {% if internship.location %}
+                    <div>
+                        <i class="fas fa-map-marker-alt"></i> {{ internship.location }}
+                    </div>
+                    {% endif %}
+                    {% if internship.duration %}
+                    <div>
+                        <i class="fas fa-clock"></i> {{ internship.duration }}
+                    </div>
+                    {% endif %}
+                    {% if internship.stipend %}
+                    <div>
+                        <i class="fas fa-rupee-sign"></i> {{ internship.stipend }}
+                    </div>
+                    {% endif %}
+                </div>
+                <p style="color: #64748b; margin-bottom: 1.5rem;">{{ internship.description[:150] }}...</p>
+                <a href="{{ url_for('internship_detail', id=internship.id) }}" class="btn btn-primary" data-testid="view-details-{{ internship.id }}">
+                    View Details <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="text-center mt-5">
+        <a href="{{ url_for('internships') }}" class="btn-premium btn-premium-outline" data-testid="view-all-internships">
+            View All Internships <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+</section>
+{% endif %}
+
+<!-- Premium Process Section -->
+<section class="container animate-on-scroll">
+    <div class="premium-process-section">
+        <div class="section-header">
+            <h2 class="section-title-premium" data-testid="process-title">Hiring Made Easy</h2>
+            <p class="section-subtitle-premium">Our streamlined process connects you with top talent in days</p>
+        </div>
+        
+        <div class="row align-items-center justify-content-center">
+            <div class="col-md-3">
+                <div class="process-step-premium">
+                    <div class="process-number-premium">1</div>
+                    <h5 style="font-weight: 700; color: #0f172a; margin-bottom: 12px;">Talk to Our Experts</h5>
+                    <p style="color: #64748b; font-size: 0.95rem; line-height: 1.6;">An expert will work with you to understand your goals and technical needs.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-1">
+                <div class="process-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="process-step-premium">
+                    <div class="process-number-premium">2</div>
+                    <h5 style="font-weight: 700; color: #0f172a; margin-bottom: 12px;">Hand-Selected Talent</h5>
+                    <p style="color: #64748b; font-size: 0.95rem; line-height: 1.6;">Within days, we'll introduce you to the right talent. Average time under 24 hours.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-1">
+                <div class="process-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="process-step-premium">
+                    <div class="process-number-premium">3</div>
+                    <h5 style="font-weight: 700; color: #0f172a; margin-bottom: 12px;">The Right Fit, Guaranteed</h5>
+                    <p style="color: #64748b; font-size: 0.95rem; line-height: 1.6;">Work on a trial basis, ensuring you hire the right people for the job.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Premium Category Section -->
+<section class="container animate-on-scroll">
+    <div class="premium-category-section">
+        <div class="section-header">
+            <h2 class="section-title-premium" data-testid="talent-categories-title">Leverage World-class Talent</h2>
+            <p class="section-subtitle-premium">We are the largest network of top business, design, and technology talent</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="category-card-premium">
+                    <div class="category-icon-premium">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h5 style="font-weight: 700; color: #0f172a; margin-bottom: 12px;">Developers</h5>
+                    <p style="color: #64748b; margin: 0; line-height: 1.6;">Seasoned software engineers, coders, and architects with expertise across hundreds of technologies.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="category-card-premium">
+                    <div class="category-icon-premium">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h5 style="font-weight: 700; color: #0f172a; margin-bottom: 12px;">Designers</h5>
+                    <p style="color: #64748b; margin: 0; line-height: 1.6;">Expert UI, UX, Visual, and Interaction designers as well as a wide range of digital creative talent.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="category-card-premium">
+                    <div class="category-icon-premium">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h5 style="font-weight: 700; color: #0f172a; margin-bottom: 12px;">Marketing Experts</h5>
+                    <p style="color: #64748b; margin: 0; line-height: 1.6;">Experts in digital marketing, growth marketing, content creation, and market research.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="category-card-premium">
+                    <div class="category-icon-premium">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h5 style="font-weight: 700; color: #0f172a; margin-bottom: 12px;">Management Consultants</h5>
+                    <p style="color: #64748b; margin: 0; line-height: 1.6;">Finance experts, business strategists, consultants with experience from market research to FP&A.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="category-card-premium">
+                    <div class="category-icon-premium">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h5 style="font-weight: 700; color: #0f172a; margin-bottom: 12px;">Project Managers</h5>
+                    <p style="color: #64748b; margin: 0; line-height: 1.6;">Digital and technical project managers, scrum masters with expertise in numerous PM tools.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="category-card-premium highlight">
+                    <div class="category-icon-premium">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h5 style="font-weight: 700; margin-bottom: 12px;">Plus Thousands More</h5>
+                    <p style="margin: 0; line-height: 1.6;">Whatever skill your business requires, we have the top talent to meet your needs.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Premium Features Section -->
+<section class="premium-features-section animate-on-scroll">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title-premium" data-testid="why-studentsmart-title">Why StudentSmart?</h2>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4">
+                <div class="feature-card-premium">
+                    <div class="feature-icon-premium">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h4 style="font-weight: 700; color: #0f172a; margin-bottom: 12px;">Top 3% Talent</h4>
+                    <p style="color: #64748b;">We rigorously screen and verify every student profile to ensure quality</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card-premium">
+                    <div class="feature-icon-premium">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h4 style="font-weight: 700; color: #0f172a; margin-bottom: 12px;">Fast Matching</h4>
+                    <p style="color: #64748b;">Get matched with opportunities that fit your skills and aspirations</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card-premium">
+                    <div class="feature-icon-premium">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4 style="font-weight: 700; color: #0f172a; margin-bottom: 12px;">Trusted Platform</h4>
+                    <p style="color: #64748b;">Secure, professional, and built for student success</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+// Premium Toptal-style Animations and Interactions
+document.addEventListener('DOMContentLoaded', function() {
+    // Hero fade-in animation
+    const heroContent = document.querySelector('.hero-content');
+    if (heroContent) {
+        heroContent.style.animation = 'fadeInUp 0.8s ease-out';
+    }
+    
+    // Animate elements on scroll
+    const animateOnScroll = () => {
+        const elements = document.querySelectorAll('.animate-on-scroll');
+        elements.forEach(element => {
+            const elementTop = element.getBoundingClientRect().top;
+            const windowHeight = window.innerHeight;
+            if (elementTop < windowHeight - 100) {
+                element.classList.add('animated');
+            }
+        });
+    };
+    
+    // Initial check
+    animateOnScroll();
+    
+    // Check on scroll with throttling
+    let scrollTimeout;
+    window.addEventListener('scroll', function() {
+        if (scrollTimeout) {
+            window.cancelAnimationFrame(scrollTimeout);
+        }
+        scrollTimeout = window.requestAnimationFrame(function() {
+            animateOnScroll();
+        });
+    });
+    
+    // Smooth horizontal carousel scroll
+    const carousel = document.querySelector('.toptal-carousel-container');
+    if (carousel) {
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+        
+        carousel.addEventListener('mousedown', (e) => {
+            if (e.target.closest('.carousel-student-card')) return;
+            isDown = true;
+            carousel.classList.add('manual-scroll');
+            startX = e.pageX - carousel.offsetLeft;
+            scrollLeft = carousel.scrollLeft;
+            carousel.style.cursor = 'grabbing';
+        });
+        
+        carousel.addEventListener('mouseleave', () => {
+            isDown = false;
+            carousel.style.cursor = 'grab';
+        });
+        
+        carousel.addEventListener('mouseup', () => {
+            isDown = false;
+            carousel.style.cursor = 'grab';
+        });
+        
+        carousel.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - carousel.offsetLeft;
+            const walk = (x - startX) * 2;
+            carousel.scrollLeft = scrollLeft - walk;
+        });
+        
+        // Touch support for mobile
+        let touchStartX = 0;
+        let touchScrollLeft = 0;
+        
+        carousel.addEventListener('touchstart', (e) => {
+            touchStartX = e.touches[0].pageX;
+            touchScrollLeft = carousel.scrollLeft;
+            carousel.classList.add('manual-scroll');
+        }, { passive: true });
+        
+        carousel.addEventListener('touchmove', (e) => {
+            const touchX = e.touches[0].pageX;
+            const walk = (touchStartX - touchX) * 1.5;
+            carousel.scrollLeft = touchScrollLeft + walk;
+        }, { passive: true });
+    }
+    
+    // Navigation buttons for carousel
+    const leftBtn = document.querySelector('.carousel-nav-btn.left');
+    const rightBtn = document.querySelector('.carousel-nav-btn.right');
+    
+    if (leftBtn && rightBtn && carousel) {
+        leftBtn.addEventListener('click', () => {
+            carousel.scrollBy({
+                left: -400,
+                behavior: 'smooth'
+            });
+        });
+        
+        rightBtn.addEventListener('click', () => {
+            carousel.scrollBy({
+                left: 400,
+                behavior: 'smooth'
+            });
+        });
+    }
+    
+    // Pause auto-scroll on manual interaction
+    if (carousel) {
+        carousel.addEventListener('mouseenter', () => {
+            carousel.classList.add('manual-scroll');
+        });
+        
+        carousel.addEventListener('mouseleave', () => {
+            setTimeout(() => {
+                carousel.classList.remove('manual-scroll');
+            }, 2000);
+        });
+    }
+    
+    // Stagger animation for category cards
+    const categoryCards = document.querySelectorAll('.category-card-premium');
+    categoryCards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        setTimeout(() => {
+            card.style.transition = 'all 0.5s ease-out';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        }, 100 * index);
+    });
+    
+    // Feature cards stagger animation
+    const featureCards = document.querySelectorAll('.feature-card-premium');
+    const observerOptions = {
+        threshold: 0.2,
+        rootMargin: '0px 0px -100px 0px'
+    };
+    
+    const featureObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }, index * 150);
+                featureObserver.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+    
+    featureCards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        card.style.transition = 'all 0.6s ease-out';
+        featureObserver.observe(card);
+    });
+});
+</script>
+{% endblock %}

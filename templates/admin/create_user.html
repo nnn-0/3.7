@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Admin User - StudentSmart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="row g-0">
+        <div class="col-md-2 admin-sidebar">
+            <div class="p-4">
+                <h4 class="text-white"><i class="fas fa-graduation-cap"></i> StudentSmart</h4>
+                <small class="text-white-50">Admin Panel</small>
+            </div>
+            <nav class="nav flex-column">
+                <a class="nav-link" href="{{ url_for('admin_dashboard') }}">
+                    <i class="fas fa-dashboard"></i> Dashboard
+                </a>
+                <a class="nav-link" href="{{ url_for('admin_students') }}">
+                    <i class="fas fa-users"></i> Students
+                </a>
+                <a class="nav-link" href="{{ url_for('admin_internships') }}">
+                    <i class="fas fa-briefcase"></i> Internships
+                </a>
+                <a class="nav-link" href="{{ url_for('admin_applications') }}">
+                    <i class="fas fa-file-alt"></i> Applications
+                </a>
+                <a class="nav-link active" href="{{ url_for('admin_users') }}">
+                    <i class="fas fa-user-shield"></i> Admin Users
+                </a>
+                <a class="nav-link" href="{{ url_for('audit_logs') }}">
+                    <i class="fas fa-history"></i> Audit Logs
+                </a>
+                <hr style="border-color: rgba(255,255,255,0.2);">
+                <a class="nav-link" href="{{ url_for('logout') }}">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </nav>
+        </div>
+        
+        <div class="col-md-10">
+            <div class="admin-header">
+                <a href="{{ url_for('admin_users') }}" class="text-muted">
+                    <i class="fas fa-arrow-left"></i> Back to Admin Users
+                </a>
+                <h3 class="mt-2">Create Admin User</h3>
+            </div>
+            
+            <div class="p-4">
+                <div class="card shadow-sm border-0 mx-auto" style="border-radius: 12px; max-width: 600px;">
+                    <div class="card-body p-4">
+                        <form method="POST">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Full Name*</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address*</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password*</label>
+                                <input type="password" class="form-control" id="password" name="password" required>
+                                <small class="text-muted">Minimum 6 characters</small>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="role" class="form-label">Role*</label>
+                                <select class="form-select" id="role" name="role" required>
+                                    <option value="admin">Admin</option>
+                                    <option value="super_admin">Super Admin</option>
+                                </select>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between">
+                                <a href="{{ url_for('admin_users') }}" class="btn btn-outline-secondary">Cancel</a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-plus"></i> Create User
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

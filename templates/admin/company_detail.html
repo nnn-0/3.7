@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}{{ company.company_name }} - Admin{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-8">
+            <h2>{{ company.company_name }}
+                {% if company.is_verified %}
+                    <i class="fas fa-check-circle text-primary" title="Verified Company"></i>
+                {% endif %}
+            </h2>
+            <p class="text-muted">Registered on {{ company.created_at.strftime('%B %d, %Y') }}</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ url_for('admin_companies') }}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Companies
+            </a>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="mb-4">Company Information</h5>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Contact Person:</strong></div>
+                        <div class="col-md-8">{{ company.contact_person or 'N/A' }}</div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Email:</strong></div>
+                        <div class="col-md-8">{{ company.email }}</div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Phone:</strong></div>
+                        <div class="col-md-8">{{ company.phone or 'N/A' }}</div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Website:</strong></div>
+                        <div class="col-md-8">
+                            {% if company.website %}
+                                <a href="{{ company.website }}" target="_blank">{{ company.website }}</a>
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Industry:</strong></div>
+                        <div class="col-md-8">{{ company.industry or 'N/A' }}</div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Company Size:</strong></div>
+                        <div class="col-md-8">{{ company.company_size or 'N/A' }}</div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Location:</strong></div>
+                        <div class="col-md-8">
+                            {% if company.city or company.state or company.country %}
+                                {{ company.city }}{% if company.city and (company.state or company.country) %}, {% endif %}{{ company.state }}{% if company.state and company.country %}, {% endif %}{{ company.country }}
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    {% if company.description %}
+                        <div class="row mb-3">
+                            <div class="col-md-4"><strong>Description:</strong></div>
+                            <div class="col-md-8">{{ company.description }}</div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="mb-4">Quick Stats</h5>
+                    <p><strong>Total Jobs Posted:</strong> {{ company_jobs|length }}</p>
+                    <p><strong>Total Applications:</strong> {{ total_applications }}</p>
+                    <p><strong>Status:</strong> 
+                        {% if company.is_active %}
+                            <span class="badge badge-success">Active</span>
+                        {% else %}
+                            <span class="badge badge-secondary">Inactive</span>
+                        {% endif %}
+                    </p>
+                    <p><strong>Verification:</strong> 
+                        {% if company.is_verified %}
+                            <span class="badge badge-primary">Verified</span>
+                        {% else %}
+                            <span class="badge badge-warning">Not Verified</span>
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="mb-4">Admin Actions</h5>
+                    
+                    <form method="POST" action="{{ url_for('admin_verify_company', id=company.id) }}" class="mb-2">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        <button type="submit" class="btn btn-primary btn-sm w-100">
+                            {% if company.is_verified %}
+                                <i class="fas fa-times"></i> Remove Verification
+                            {% else %}
+                                <i class="fas fa-check"></i> Verify Company
+                            {% endif %}
+                        </button>
+                    </form>
+                    
+                    <form method="POST" action="{{ url_for('admin_toggle_company', id=company.id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        <button type="submit" class="btn btn-warning btn-sm w-100">
+                            {% if company.is_active %}
+                                <i class="fas fa-ban"></i> Deactivate Company
+                            {% else %}
+                                <i class="fas fa-check-circle"></i> Activate Company
+                            {% endif %}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mt-4" style="border-radius: 12px;">
+        <div class="card-body p-4">
+            <h4 class="mb-4">Job Postings</h4>
+            
+            {% if company_jobs %}
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Position</th>
+                                <th>Type</th>
+                                <th>Posted On</th>
+                                <th>Views</th>
+                                <th>Applications</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for job in company_jobs %}
+                            <tr>
+                                <td><strong>{{ job.title }}</strong></td>
+                                <td>{{ job.type or 'N/A' }}</td>
+                                <td>{{ job.created_at.strftime('%b %d, %Y') }}</td>
+                                <td>{{ job.view_count }}</td>
+                                <td>{{ job.applications|length }}</td>
+                                <td>
+                                    {% if job.is_active %}
+                                        <span class="badge badge-success">Active</span>
+                                    {% else %}
+                                        <span class="badge badge-secondary">Inactive</span>
+                                    {% endif %}
+                                    {% if job.admin_managed %}
+                                        <span class="badge badge-info">Admin Managed</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('internship_detail', id=job.id) }}" class="btn btn-sm btn-outline-primary" target="_blank">View</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-briefcase fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">This company hasn't posted any jobs yet.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
